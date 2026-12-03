@@ -14,7 +14,7 @@ setup(
     url='https://acl.mit.edu/roman',
     author='Mason Peterson, Lucas Jia, Yulun Tian, and Andy Li',
     author_email='masonbp@mit.edu, yixuany@mit.edu, yut034@ucsd.edu, andyli27@mit.edu',
-    license='MIT',
+    license='BSD-3-Clause',
     packages=find_packages(),
     install_requires=[
         'numpy<2',
