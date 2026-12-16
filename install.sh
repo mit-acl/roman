@@ -8,11 +8,6 @@ mkdir dependencies/clipper/build
 cd dependencies/clipper/build
 cmake .. && make && make pip-install
 
-# Install Kimera-RPGO
-mkdir $ROMAN_DIR/dependencies/Kimera-RPGO/build
-cd $ROMAN_DIR/dependencies/Kimera-RPGO/build
-cmake .. && make
-
 # pip install
 cd $ROMAN_DIR
 pip install git+https://github.com/CASIA-IVA-Lab/FastSAM.git@4d153e9
