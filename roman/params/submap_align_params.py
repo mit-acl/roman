@@ -71,6 +71,10 @@ class SubmapAlignParams:
     cosine_min: float = 0.5
     cosine_max: float = 0.7
     semantics_dim: int = 768
+    association_knn: Union[int, None] = None    # If set, candidate object associations are each object's k most
+                                                #   semantically similar objects in the other submap (cosine
+                                                #   similarity, union over both directions) instead of all-to-all.
+                                                #   Requires a method that uses semantics (e.g. 'roman').
     gravity_unc_ang_rad: float = 0.0872665
     icp_on_submap_pcds: bool = False
     # point-to-plane ICP (Tukey loss), coarse to fine over these correspondence distances (m)
@@ -149,6 +153,7 @@ class SubmapAlignParams:
             
             if self.method in ['roman', 'sevg', 'semanticgrav']:
                 roman_params.semantics_dim = self.semantics_dim
+            roman_params.association_knn = self.association_knn
             
             # if self.method == 'clipper':
             #     method_name = f'{self.dim}D Point CLIPPER'
