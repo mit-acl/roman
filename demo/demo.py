@@ -28,6 +28,7 @@ from roman.offline_rpgo.plot_g2o import plot_g2o, DEFAULT_TRAJECTORY_COLORS, G2O
 from roman.offline_rpgo.g2o_and_time_to_pose_data import g2o_and_time_to_pose_data
 from roman.offline_rpgo.evaluate import evaluate
 from roman.offline_rpgo.edit_g2o_edge_information import edit_g2o_edge_information
+from roman.offline_rpgo.gnc import pcm_gnc_pgo
 from roman.params.offline_rpgo_params import OfflineRPGOParams
 from roman.params.data_params import DataParams
 
@@ -237,18 +238,9 @@ if __name__ == '__main__':
                 f.write(line + '\n')
             f.close()
             
-        # run kimera centralized robust pose graph optimization
-        result_g2o_file = os.path.join(args.output_dir, "offline_rpgo", "result.g2o")
-        ros_launch_command = f"roslaunch kimera_centralized_pgmo offline_g2o_solver.launch \
-            g2o_file:={final_g2o_file} \
-            output_path:={os.path.join(args.output_dir, 'offline_rpgo')}"
-        roman_path = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-        rpgo_read_g2o_executable = \
-            f"{roman_path}/dependencies/Kimera-RPGO/build/RpgoReadG2o"
-        rpgo_command = f"{rpgo_read_g2o_executable} 3d {final_g2o_file}" \
-            + f" -1.0 -1.0 0.9 {os.path.join(args.output_dir, 'offline_rpgo')} v"
-        os.system(rpgo_command)
-        # os.system(ros_launch_command)
+        # robust pose graph optimization (PCM Simple + GNC)
+        result_g2o_file = pcm_gnc_pgo(final_g2o_file, os.path.join(args.output_dir, "offline_rpgo"),
+                                      offline_rpgo_params)
         
         # plot results
         g2o_symbol_to_name = {chr(97 + i): data_params.runs[i] for i in range(len(data_params.runs))}

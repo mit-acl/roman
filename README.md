@@ -39,13 +39,11 @@ association module incorporates semantics and shape geometry attributes from sub
 alignment module to align maps and detect loop closures. These loop
 closures and VIO are then used for pose graph optimization.
 
-The `roman` package has a Python submodule corresponding to each pipeline module. Code for creating open-set object maps can be found in `roman.map`. Code for finding loop closures via data association of object maps can be found in `roman.align`. Finally, code for interfacing ROMAN with Kimera-RPGO for pose graph optimization can be found in `roman.offline_rpgo`.
+The `roman` package has a Python submodule corresponding to each pipeline module. Code for creating open-set object maps can be found in `roman.map`. Code for finding loop closures via data association of object maps can be found in `roman.align`. Finally, code for robust pose graph optimization (PCM outlier rejection followed by GNC in GTSAM) can be found in `roman.offline_rpgo`.
 
 ## Dependencies
 
-Direct dependencies, [CLIPPER](https://github.com/mit-acl/CLIPPER) and [Kimera-RPGO](https://github.com/MIT-SPARK/Kimera-RPGO) are installed with the install script. 
-If you would like to use Kimera-RPGO with ROMAN (required for full demo), please also follow the [Kimera-RPGO dependency instructions](https://github.com/MIT-SPARK/Kimera-RPGO#Dependencies).
-To get this working, you may need to edit the LD_LIBRARY_PATH with the following: `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib`.
+The direct dependency [CLIPPER](https://github.com/mit-acl/CLIPPER) is installed with the install script. Pose graph optimization uses the `gtsam` Python package.
 
 ## Install
 
